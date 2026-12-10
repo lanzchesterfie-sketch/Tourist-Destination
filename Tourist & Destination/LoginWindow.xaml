@@ -1,0 +1,76 @@
+﻿<Window x:Class="Tourist___Destination.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Admin Sign In — Tourist &amp; Destination"
+        Height="470" Width="420"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="NoResize"
+        FontFamily="Segoe UI Variable Display, Segoe UI" FontSize="13"
+        Background="#F7EEE5">
+
+    <Border BorderBrush="#713B4B" BorderThickness="1.5" Background="White">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#713B4B" Padding="24,22">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="✕" Width="30" Height="30"
+                            Background="Transparent" Foreground="#F7EEE5" BorderThickness="0"
+                            FontSize="13" Cursor="Hand" VerticalAlignment="Top"
+                            Click="btnClose_Click"/>
+                    <StackPanel>
+                        <TextBlock Text="PHILIPPINE DESTINATIONS" Foreground="#DDAEAD"
+                                   FontSize="10" FontWeight="Bold"/>
+                        <TextBlock Text="Admin Sign In" Foreground="White"
+                                   FontSize="22" FontWeight="Bold" Margin="0,4,0,0"/>
+                        <TextBlock Text="Enter your credentials to access the console"
+                                   Foreground="#F7EEE5" FontSize="12" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Form -->
+            <StackPanel Grid.Row="1" Margin="28,24,28,24">
+                <TextBlock Text="USERNAME" FontSize="11" FontWeight="Bold" Foreground="#7A686E" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtUsername" Height="38" Padding="10,0" VerticalContentAlignment="Center"
+                         BorderBrush="#E6D8D5" Foreground="#2B1B20" KeyDown="Input_KeyDown"/>
+
+                <TextBlock Text="PASSWORD" FontSize="11" FontWeight="Bold" Foreground="#7A686E" Margin="0,14,0,5"/>
+                <PasswordBox x:Name="txtPassword" Height="38" Padding="10,0" VerticalContentAlignment="Center"
+                             BorderBrush="#E6D8D5" Foreground="#2B1B20" KeyDown="Input_KeyDown"/>
+
+                <!-- Validation Error Banner -->
+                <Border x:Name="pnlError" Visibility="Collapsed" Background="#F4DFDF"
+                        BorderBrush="#DDAEAD" BorderThickness="1" CornerRadius="6"
+                        Padding="10,8" Margin="0,14,0,0">
+                    <TextBlock x:Name="txtError" Foreground="#713B4B" FontSize="12"
+                               FontWeight="SemiBold" TextWrapping="Wrap"/>
+                </Border>
+
+                <Button x:Name="btnLogin" Content="Sign In" Height="40" Margin="0,20,0,0"
+                        Background="#713B4B" Foreground="White" FontWeight="SemiBold"
+                        BorderThickness="0" Cursor="Hand" Click="btnLogin_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#A65F70"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <TextBlock Text="Demo account: admin / admin123" Foreground="#7A686E"
+                           FontSize="11.5" HorizontalAlignment="Center" Margin="0,16,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
